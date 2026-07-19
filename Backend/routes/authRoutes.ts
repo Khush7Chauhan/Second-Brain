@@ -1,6 +1,6 @@
 import express from "express"
 import z from "zod"
-import { UserModel } from "../schema.js";
+import { UserModel } from "../schema";
 import bcrypt from "bcrypt"
 import JWT from "jsonwebtoken"
 const router = express.Router();
@@ -52,7 +52,13 @@ router.post("/login" , async(req,res) => {
                 
                 const correct = await bcrypt.compare(password  , foundUser.password);
                 if(correct == true) {
-                  const token = JWT.sign({_id : foundUser._id} , process.env.JWT_SECRET);
+                  const jwtSecret = process.env.JWT_SECRET;
+                  if (!jwtSecret) {
+                    return res.status(500).json({
+                      message: "JWT secret is not configured"
+                    });
+                  }
+                  const token = JWT.sign({ _id: foundUser._id }, jwtSecret);
                   return res.status(200).json({
                     token : token
                   })
