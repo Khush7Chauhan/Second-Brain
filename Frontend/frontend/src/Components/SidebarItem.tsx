@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { useSidebarstore } from "../store";
 
 interface SidebarItemProps {
-    text : String;
+    text : string;
     startIcon? : ReactElement;
     endIcon? : ReactElement;
     onclick : () => void;
